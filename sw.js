@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='objects-independent-v35-sold-clean';
-const ASSETS=['./','./index.html','./app-v35.js','./offline35.js','./manifest.webmanifest','./icon27-180.png','./icon27-192.png','./icon27-512.png'];
+const CACHE='objects-independent-v47-bargain';
+const ASSETS=['./scanner/jsQR.js','./scanner/tesseract.min.js','./scanner/worker.min.js','./scanner/tesseract-core-lstm.js','./scanner/tesseract-core-lstm.wasm','./scanner/rus.traineddata.gz','./','./index.html','./app-v47.js','./offline47.js','./manifest.webmanifest','./icon27-180.png','./icon27-192.png','./icon27-512.png'];
 self.addEventListener('install',function(event){event.waitUntil(caches.open(CACHE).then(function(cache){return cache.addAll(ASSETS.map(path=>new Request(new URL(path,self.location.href),{cache:'reload'})))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(event){event.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.filter(function(k){return k.indexOf('objects-independent-')===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(event){if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
