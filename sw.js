@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='objects-independent-v78-login';
-const ASSETS=['./jsQR.js','./tesseract.min.js','./worker.min.js','./tesseract-core-lstm.js','./tesseract-core-lstm.wasm','./rus.traineddata.gz','./','./index.html','./app-v78.js','./sdk77.js','./cloud78.js','./offline78.js','./manifest.webmanifest','./icon49-180.png','./icon49-192.png','./icon49-512.png'];
+const CACHE='objects-independent-v79-visits';
+const ASSETS=['./jsQR.js','./tesseract.min.js','./worker.min.js','./tesseract-core-lstm.js','./tesseract-core-lstm.wasm','./rus.traineddata.gz','./','./index.html','./app-v79.js','./sdk77.js','./cloud78.js','./offline79.js','./manifest.webmanifest','./icon49-180.png','./icon49-192.png','./icon49-512.png'];
 self.addEventListener('install',function(event){event.waitUntil(caches.open(CACHE).then(function(cache){return cache.addAll(ASSETS.map(path=>new Request(new URL(path,self.location.href),{cache:'reload'})))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(event){event.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.filter(function(k){return k.indexOf('objects-independent-')===0&&k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(event){if(event.request.method!=='GET'||new URL(event.request.url).origin!==self.location.origin)return;
